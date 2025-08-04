@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanishka Nithin</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Use the Inter font family defined in the head */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+        /* Transitions for smooth interactions */
+        .post, .social-post, .thought-card {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .post:last-child, .social-post:last-child, .thought-card:last-child { border-bottom: none; }
+        .post.hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-bottom: 0;
+            overflow: hidden;
+            border: none;
+        }
+        /* Styling for subtle form elements */
+        .form-input, .form-select {
+            border: 0;
+            border-bottom: 1px solid #d1d5db;
+            background-color: transparent;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: #3b82f6;
+        }
+        /* Custom styling for tag dropdown */
+        .tag-dropdown-list {
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        /* Custom arrow for select dropdowns */
+        .custom-select {
+             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.25rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            padding-right: 1.75rem;
+        }
+        /* Smooth transition for control visibility */
+        .control-element {
+            transition: opacity 0.3s ease, transform 0.3s ease, max-width 0.5s ease;
+            transform-origin: right;
+        }
+        /* Styling for pagination buttons */
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        header h1 {
+            cursor: pointer;
+        }
+        /* Styles for rendered Markdown content */
+        .rendered-markdown h1, .rendered-markdown h2, .rendered-markdown h3, .rendered-markdown h4, .rendered-markdown h5, .rendered-markdown h6 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+            color: #1f2937;
+        }
+        .rendered-markdown h1 { font-size: 2.25rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .rendered-markdown h2 { font-size: 1.875rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .rendered-markdown h3 { font-size: 1.5rem; }
+        .rendered-markdown h4 { font-size: 1.25rem; }
+        .rendered-markdown p {
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+        .rendered-markdown blockquote {
+            border-left: 4px solid #d1d5db;
+            padding-left: 1rem;
+            margin-left: 0;
+            margin-right: 0;
+            margin-bottom: 1.5rem;
+            color: #4b5563;
+            font-style: italic;
+        }
+        .rendered-markdown ul, .rendered-markdown ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .rendered-markdown ul { list-style-type: disc; }
+        .rendered-markdown ol { list-style-type: decimal; }
+        .rendered-markdown li { margin-bottom: 0.5rem; }
+        .rendered-markdown pre {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+        .rendered-markdown code {
+            font-family: monospace;
+            background-color: #e5e7eb;
+            padding: 0.125rem 0.25rem;
+            border-radius: 0.25rem;
+        }
+        .rendered-markdown pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        .rendered-markdown table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        .rendered-markdown th, .rendered-markdown td {
+            border: 1px solid #d1d5db;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .rendered-markdown th {
+            background-color: #f3f4f6;
+        }
+        .rendered-markdown img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        /* --- SYNTAX HIGHLIGHTING STYLES (PYGMENTS) --- */
+        .codehilite .hll { background-color: #ffffcc }
+        .codehilite  { background: #1f2937; color: #d1d5db }
+        .codehilite .c { color: #9ca3af } /* Comment */
+        .codehilite .err { color: #f87171 } /* Error */
+        .codehilite .k { color: #c084fc } /* Keyword */
+        .codehilite .l { color: #6ee7b7 } /* Literal */
+        .codehilite .n { color: #d1d5db } /* Name */
+        .codehilite .o { color: #fb923c } /* Operator */
+        .codehilite .p { color: #d1d5db } /* Punctuation */
+        .codehilite .ch { color: #9ca3af } /* Comment.Hashbang */
+        .codehilite .cm { color: #9ca3af } /* Comment.Multiline */
+        .codehilite .cp { color: #9ca3af } /* Comment.Preproc */
+        .codehilite .cpf { color: #9ca3af } /* Comment.PreprocFile */
+        .codehilite .c1 { color: #9ca3af } /* Comment.Single */
+        .codehilite .cs { color: #9ca3af } /* Comment.Special */
+        .codehilite .gd { color: #f87171 } /* Generic.Deleted */
+        .codehilite .ge { font-style: italic } /* Generic.Emph */
+        .codehilite .gr { color: #f87171 } /* Generic.Error */
+        .codehilite .gh { color: #60a5fa; font-weight: bold } /* Generic.Heading */
+        .codehilite .gi { color: #6ee7b7 } /* Generic.Inserted */
+        .codehilite .go { color: #4b5563 } /* Generic.Output */
+        .codehilite .gp { color: #a5b4fc; font-weight: bold } /* Generic.Prompt */
+        .codehilite .gs { font-weight: bold } /* Generic.Strong */
+        .codehilite .gu { color: #60a5fa; font-weight: bold } /* Generic.Subheading */
+        .codehilite .gt { color: #f87171 } /* Generic.Traceback */
+        .codehilite .kc { color: #c084fc } /* Keyword.Constant */
+        .codehilite .kd { color: #c084fc } /* Keyword.Declaration */
+        .codehilite .kn { color: #fb923c } /* Keyword.Namespace */
+        .codehilite .kp { color: #c084fc } /* Keyword.Pseudo */
+        .codehilite .kr { color: #c084fc } /* Keyword.Reserved */
+        .codehilite .kt { color: #f9a8d4 } /* Keyword.Type */
+        .codehilite .ld { color: #6ee7b7 } /* Literal.Date */
+        .codehilite .m { color: #6ee7b7 } /* Literal.Number */
+        .codehilite .s { color: #a7f3d0 } /* Literal.String */
+        .codehilite .na { color: #93c5fd } /* Name.Attribute */
+        .codehilite .nb { color: #d1d5db } /* Name.Builtin */
+        .codehilite .nc { color: #f9a8d4; font-weight: bold } /* Name.Class */
+        .codehilite .no { color: #f9a8d4 } /* Name.Constant */
+        .codehilite .nd { color: #fb923c } /* Name.Decorator */
+        .codehilite .ni { color: #d1d5db } /* Name.Entity */
+        .codehilite .ne { color: #f87171; font-weight: bold } /* Name.Exception */
+        .codehilite .nf { color: #93c5fd; font-weight: bold } /* Name.Function */
+        .codehilite .nl { color: #d1d5db } /* Name.Label */
+        .codehilite .nn { color: #f9a8d4; font-weight: bold } /* Name.Namespace */
+        .codehilite .nx { color: #93c5fd } /* Name.Other */
+        .codehilite .py { color: #d1d5db } /* Name.Property */
+        .codehilite .nt { color: #fb923c } /* Name.Tag */
+        .codehilite .nv { color: #f9a8d4 } /* Name.Variable */
+        .codehilite .ow { color: #fb923c; font-weight: bold } /* Operator.Word */
+        .codehilite .w { color: #d1d5db } /* Text.Whitespace */
+        .codehilite .mb { color: #6ee7b7 } /* Literal.Number.Bin */
+        .codehilite .mf { color: #6ee7b7 } /* Literal.Number.Float */
+        .codehilite .mh { color: #6ee7b7 } /* Literal.Number.Hex */
+        .codehilite .mi { color: #6ee7b7 } /* Literal.Number.Integer */
+        .codehilite .mo { color: #6ee7b7 } /* Literal.Number.Oct */
+        .codehilite .sa { color: #a7f3d0 } /* Literal.String.Affix */
+        .codehilite .sb { color: #a7f3d0 } /* Literal.String.Backtick */
+        .codehilite .sc { color: #a7f3d0 } /* Literal.String.Char */
+        .codehilite .dl { color: #a7f3d0 } /* Literal.String.Delimiter */
+        .codehilite .sd { color: #9ca3af } /* Literal.String.Doc */
+        .codehilite .s2 { color: #a7f3d0 } /* Literal.String.Double */
+        .codehilite .se { color: #f9a8d4 } /* Literal.String.Escape */
+        .codehilite .sh { color: #a7f3d0 } /* Literal.String.Heredoc */
+        .codehilite .si { color: #a7f3d0 } /* Literal.String.Interpol */
+        .codehilite .sx { color: #a7f3d0 } /* Literal.String.Other */
+        .codehilite .sr { color: #a7f3d0 } /* Literal.String.Regex */
+        .codehilite .s1 { color: #a7f3d0 } /* Literal.String.Single */
+        .codehilite .ss { color: #a7f3d0 } /* Literal.String.Symbol */
+        .codehilite .bp { color: #d1d5db } /* Name.Builtin.Pseudo */
+        .codehilite .fm { color: #93c5fd; font-weight: bold } /* Name.Function.Magic */
+        .codehilite .vc { color: #f9a8d4 } /* Name.Variable.Class */
+        .codehilite .vg { color: #f9a8d4 } /* Name.Variable.Global */
+        .codehilite .vi { color: #f9a8d4 } /* Name.Variable.Instance */
+        .codehilite .vm { color: #f9a8d4 } /* Name.Variable.Magic */
+        .codehilite .il { color: #6ee7b7 } /* Literal.Number.Integer.Long */
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-3xl px-6 py-12 md:py-20">
+
+        <!-- Header Section -->
+        <header class="mb-12 text-left">
+            <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">My Musings</h1>
+            <p class="text-lg text-gray-500">A collection of thoughts, stories, and ideas.</p>
+            <nav class="mt-6">
+                <ul class="flex justify-start space-x-8">
+                    <li><a href="#" id="home-link" class="text-blue-600 hover:underline transition-colors duration-300">Posts</a></li>
+                    <li><a href="#" id="thoughts-link" class="text-blue-600 hover:underline transition-colors duration-300">Thoughts</a></li>
+                    <li><a href="#" id="updates-link" class="text-blue-600 hover:underline transition-colors duration-300">Updates</a></li>
+                    <li><a href="#" id="social-link" class="text-blue-600 hover:underline transition-colors duration-300">Social Media</a></li>
+                    <li><a href="#" id="about-link" class="text-blue-600 hover:underline transition-colors duration-300">About</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div id="blog-index-view">
+            <!-- Controls Section -->
+            <div id="controls-container" class="mb-4 flex justify-between items-end gap-4">
+                <!-- Left side controls: Tags and Sort -->
+                <div id="filter-sort-controls" class="control-element flex-grow flex items-end gap-4">
+                    <!-- Tag Filter Dropdown -->
+                    <div class="relative w-full" style="max-width: 170px;">
+                        <label id="filter-label" class="text-xs text-gray-500">Filter</label>
+                        <button id="tag-dropdown-btn" class="form-select custom-select text-left w-full py-0.5 text-sm text-gray-900 focus:ring-0 bg-transparent flex justify-between items-center">
+                            <span>All Tags</span>
+                        </button>
+                        <div id="tag-dropdown-list" class="tag-dropdown-list absolute z-10 w-full mt-1 bg-white rounded-md shadow-lg hidden border border-gray-200">
+                            <!-- Tag options will be dynamically generated here -->
+                        </div>
+                    </div>
+                    <!-- Sort Dropdown -->
+                    <div class="w-full" style="max-width: 110px;">
+                        <label for="sort-select" class="text-xs text-gray-500">Sort</label>
+                        <select id="sort-select" class="form-select custom-select w-full py-0.5 text-sm text-gray-900 focus:ring-0 bg-transparent">
+                            <option value="recent-to-old" selected>Recent</option>
+                            <option value="old-to-recent">Oldest</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Spacer -->
+                <div id="controls-spacer" class="control-element flex-grow"></div>
+
+                <!-- Right side controls: Search -->
+                <div class="relative flex items-end">
+                    <div id="search-container" class="control-element relative" style="max-width: 0; opacity: 0; transform: scaleX(0);">
+                         <input type="text" id="search-input" placeholder="Search..." class="form-input w-48 py-0.5 text-sm text-gray-900 focus:ring-0">
+                         <button id="clear-search-btn" class="absolute right-0 top-0 p-1 text-gray-400 hover:text-gray-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                         </button>
+                    </div>
+                    <button id="search-icon-btn" class="control-element p-1 text-gray-500 hover:text-gray-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Active Filters Display -->
+            <div id="active-filters-display" class="mb-8 min-h-[2.5rem] flex flex-wrap items-center gap-2">
+                <!-- Active filter pills will be shown here -->
+            </div>
+
+            <main id="main-content">
+                <!-- Highlights Section -->
+                <div id="highlights-section">
+                    <div class="flex justify-between items-center border-b pb-2 mb-4">
+                        <h2 class="text-2xl font-bold text-gray-800">Highlights</h2>
+                        <a href="#" id="view-all-highlights" class="text-sm text-blue-600 hover:underline">View All</a>
+                    </div>
+                    <main id="highlights-posts-container">
+                        <!-- Highlight posts will be dynamically generated here -->
+                    </main>
+                </div>
+
+                <!-- All Posts Section -->
+                <div id="recent-section" class="mt-12">
+                    <div class="flex justify-between items-center border-b pb-2 mb-4">
+                        <h2 id="all-posts-heading" class="text-2xl font-bold text-gray-800">All Posts</h2>
+                        <a href="#" id="view-all-recent" class="text-sm text-blue-600 hover:underline">View All</a>
+                    </div>
+                    <main id="posts-container">
+                        <!-- All non-pinned posts will be dynamically generated here -->
+                    </main>
+                    <!-- Pagination Controls -->
+                    <div id="pagination-controls" class="mt-8 flex justify-between items-center text-sm">
+                        <!-- Pagination buttons will be generated here -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Social Media Page -->
+            <div id="social-media-page" class="hidden">
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" title="YouTube" class="text-gray-500 hover:text-red-600"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.93,18.84C17.13,18.91 16.44,18.94 15.84,18.94L15,19C12.81,19 11.2,18.84 10.17,18.56C9.27,18.31 8.69,17.73 8.44,16.83C8.31,16.36 8.22,15.73 8.16,14.93C8.09,14.13 8.06,13.44 8.06,12.84L8,12C8,9.81 8.16,8.2 8.44,7.17C8.69,6.27 9.27,5.69 10.17,5.44C11.2,5.16 12.81,5 15,5L15.84,5.06C16.44,5.06 17.13,5.09 17.93,5.16C18.73,5.22 19.36,5.31 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z" /></svg></a>
+                    <a href="#" title="LinkedIn" class="text-gray-500 hover:text-blue-700"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3H19M18.5,18.5V13.2A3.26,3.26 0 0,0 15.24,9.94C14.39,9.94 13.4,10.46 12.92,11.24V10.13H10.13V18.5H12.92V13.57C12.92,12.8 13.54,12.17 14.31,12.17C15.08,12.17 15.71,12.8 15.71,13.57V18.5H18.5M6.88,8.56A1.68,1.68 0 0,0 8.56,6.88C8.56,6 8,5.44 7.21,5.44C6.42,5.44 5.86,6 5.86,6.88C5.86,7.73 6.42,8.56 7.21,8.56C7.22,8.56 7.23,8.56 7.24,8.56L7.21,8.56M8.56,18.5V10.13H5.86V18.5H8.56Z" /></svg></a>
+                    <a href="#" title="X" class="text-gray-500 hover:text-gray-800"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+                    <a href="#" title="Instagram" class="text-gray-500 hover:text-pink-600"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" /></svg></a>
+                </div>
+                <div id="social-highlights-section" class="mb-12">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Highlights</h2>
+                     <div id="social-highlights-container" class="space-y-4"></div>
+                </div>
+                <div id="all-social-section">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">All Posts</h2>
+                     <div id="social-feed-container" class="space-y-4"></div>
+                </div>
+            </div>
+            
+            <!-- Thoughts Page -->
+            <div id="thoughts-page" class="hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Thoughts</h2>
+                <div id="thoughts-container">
+                    <!-- Thought cards will be rendered here -->
+                </div>
+            </div>
+            
+            <!-- Updates Page -->
+            <div id="updates-page" class="hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Updates</h2>
+                <div id="updates-container">
+                    <!-- Update cards will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Post Detail Page -->
+        <div id="post-detail-page" class="hidden">
+            <a href="#" id="back-to-posts-link" class="text-blue-600 hover:underline text-sm mb-8 inline-block">← Back to all posts</a>
+            <h1 id="post-detail-title" class="text-3xl md:text-4xl font-bold text-gray-900 mb-2"></h1>
+            <p id="post-detail-date" class="text-gray-500 mb-8"></p>
+            <div id="post-detail-content" class="text-gray-700 rendered-markdown"></div>
+        </div>
+        
+        <!-- Social Detail Page -->
+        <div id="social-detail-page" class="hidden">
+            <a href="#" id="back-to-social-link" class="text-blue-600 hover:underline text-sm mb-8 inline-block">← Back to feed</a>
+            <div id="social-detail-content" class="rendered-markdown"></div>
+        </div>
+        
+        <!-- Thought Detail Page -->
+        <div id="thought-detail-page" class="hidden">
+            <a href="#" id="back-to-thoughts-link" class="text-blue-600 hover:underline text-sm mb-8 inline-block">← Back to thoughts</a>
+            <div id="thought-detail-content"></div>
+        </div>
+        
+        <!-- About Page -->
+        <div id="about-page" class="hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-8 border-b pb-2">About Me</h2>
+            <div class="flex flex-col items-center">
+                <div class="w-full max-w-xs md:max-w-sm mb-8">
+                    <img src="/static/profile.jpg" alt="A photo of Your Name" class="rounded-lg w-full">
+                </div>
+                <div id="about-page-content" class="w-full text-gray-700 rendered-markdown">
+                    <!-- About content will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="text-center text-gray-500 pt-12 mt-12">
+            <p>&copy; 2025 anbaesivam.org</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. DOM Element Selectors ---
+            const blogIndexView = document.getElementById('blog-index-view');
+            const postDetailPage = document.getElementById('post-detail-page');
+            const socialDetailPage = document.getElementById('social-detail-page');
+            const thoughtDetailPage = document.getElementById('thought-detail-page');
+            const socialMediaPage = document.getElementById('social-media-page');
+            const thoughtsPage = document.getElementById('thoughts-page');
+            const updatesPage = document.getElementById('updates-page');
+            const aboutPage = document.getElementById('about-page');
+            const mainTitle = document.getElementById('main-title');
+            const homeLink = document.getElementById('home-link');
+            const socialLink = document.getElementById('social-link');
+            const thoughtsLink = document.getElementById('thoughts-link');
+            const updatesLink = document.getElementById('updates-link');
+            const aboutLink = document.getElementById('about-link');
+            const controlsContainer = document.getElementById('controls-container');
+            const searchInput = document.getElementById('search-input');
+            const searchIconBtn = document.getElementById('search-icon-btn');
+            const searchContainer = document.getElementById('search-container');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            const filterSortControls = document.getElementById('filter-sort-controls');
+            const controlsSpacer = document.getElementById('controls-spacer');
+            const sortSelect = document.getElementById('sort-select');
+            const filterLabel = document.getElementById('filter-label');
+            const tagDropdownBtn = document.getElementById('tag-dropdown-btn');
+            const tagDropdownList = document.getElementById('tag-dropdown-list');
+            const mainContent = document.getElementById('main-content');
+            const postsContainer = document.getElementById('posts-container');
+            const highlightsPostsContainer = document.getElementById('highlights-posts-container');
+            const highlightsSection = document.getElementById('highlights-section');
+            const recentSection = document.getElementById('recent-section');
+            const allPostsHeading = document.getElementById('all-posts-heading');
+            const paginationControls = document.getElementById('pagination-controls');
+            const activeFiltersDisplay = document.getElementById('active-filters-display');
+            const thoughtsContainer = document.getElementById('thoughts-container');
+            const updatesContainer = document.getElementById('updates-container');
+            const viewAllHighlightsBtn = document.getElementById('view-all-highlights');
+            const viewAllRecentBtn = document.getElementById('view-all-recent');
+            const socialFeedContainer = document.getElementById('social-feed-container');
+            const socialHighlightsContainer = document.getElementById('social-highlights-container');
+            const backToPostsLink = document.getElementById('back-to-posts-link');
+            const backToSocialLink = document.getElementById('back-to-social-link');
+            const backToThoughtsLink = document.getElementById('back-to-thoughts-link');
+            const postDetailTitle = document.getElementById('post-detail-title');
+            const postDetailDate = document.getElementById('post-detail-date');
+            const postDetailContent = document.getElementById('post-detail-content');
+            const socialDetailContent = document.getElementById('social-detail-content');
+            const thoughtDetailContent = document.getElementById('thought-detail-content');
+            const aboutPageContent = document.getElementById('about-page-content');
+
+            // --- 2. State Variables ---
+            let allPostData = [];
+            let allThoughtData = [];
+            let allSocialData = [];
+            let allUpdateData = [];
+            let aboutData = null;
+            let activeFilters = new Set();
+            let allBlogTags = [];
+            let allThoughtTags = [];
+            let allUpdateTags = [];
+            const allSocialPlatforms = ['X', 'LinkedIn'];
+            let currentPage = 1;
+            const postsPerPage = 5;
+            let viewMode = 'home'; // 'home', 'highlights', 'recent', 'social', 'postDetail', 'socialDetail', 'thoughts', 'updates', 'thoughtDetail', 'about'
+            
+            // --- 3. All Function Definitions ---
+            const createArticleElement = (articleData) => {
+                const articleEl = document.createElement('article');
+                articleEl.className = 'post py-4';
+                articleEl.dataset.id = articleData.id;
+                const date = new Date(articleData.date);
+                const timeZoneOffset = date.getTimezoneOffset() * 60000;
+                const adjustedDate = new Date(date.getTime() + timeZoneOffset);
+                const formattedDate = adjustedDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+                articleEl.innerHTML = `
+                    <div class="flex justify-between items-start gap-6">
+                        <div class="flex-grow min-w-0">
+                            <h2 class="text-lg font-medium text-gray-800">
+                                <a href="#" class="post-link hover:text-blue-700 transition-colors duration-300">${articleData.title}</a>
+                            </h2>
+                            <p class="text-sm text-gray-500 truncate mt-1">${articleData.brief}</p>
+                        </div>
+                        <div class="flex-shrink-0 text-right" style="width: 85px;">
+                            <p class="text-xs text-gray-500 pt-1">${formattedDate}</p>
+                        </div>
+                    </div>
+                `;
+                return articleEl;
+            };
+
+            const createThoughtElement = (thoughtData, isDetailView = false) => {
+                const card = document.createElement('div');
+                card.dataset.id = thoughtData.id;
+                const date = new Date(thoughtData.date);
+                const timeZoneOffset = date.getTimezoneOffset() * 60000;
+                const adjustedDate = new Date(date.getTime() + timeZoneOffset);
+                const formattedDate = adjustedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                
+                let content = thoughtData.content_html;
+                if (!isDetailView && content.length > 200) {
+                    content = content.substring(0, 200) + `... <a href="#" class="thought-link text-blue-600 font-medium">Read more</a>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 pt-1">
+                            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${thoughtData.title}</h3>
+                            <div class="text-gray-700 leading-relaxed rendered-markdown">${content}</div>
+                            <p class="text-right text-xs text-gray-400 mt-4">${formattedDate}</p>
+                        </div>
+                    </div>
+                `;
+                
+                if (isDetailView) {
+                    card.className = 'thought-card';
+                } else {
+                    card.className = 'thought-card py-8 border-b border-gray-200';
+                }
+                return card;
+            };
+            
+            const createUpdateElement = (updateData) => {
+                const row = document.createElement('tr');
+                row.className = 'update-row border-b border-gray-200';
+                const date = new Date(updateData.date);
+                const timeZoneOffset = date.getTimezoneOffset() * 60000;
+                const adjustedDate = new Date(date.getTime() + timeZoneOffset);
+                const formattedDate = adjustedDate.toLocaleDateString('en-US', { year: '2-digit', month: 'short', day: 'numeric' });
+                const tagsHtml = updateData.tags ? updateData.tags.split(',').map(tag => `<span class="bg-gray-200 text-gray-700 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">${tag.trim()}</span>`).join('') : '';
+
+                row.innerHTML = `
+                    <td class="py-4 px-2 text-sm text-gray-500 whitespace-nowrap">${formattedDate}</td>
+                    <td class="py-4 px-2 text-sm font-medium text-gray-800">${updateData.title}</td>
+                    <td class="py-4 px-2 text-sm text-gray-500">${tagsHtml}</td>
+                `;
+                return row;
+            };
+
+            const createFilterOption = (filter, isSelected) => {
+                const li = document.createElement('div');
+                li.className = `px-3 py-1.5 cursor-pointer hover:bg-gray-100 flex items-center ${isSelected ? 'bg-blue-50' : ''}`;
+                li.dataset.filter = filter;
+                li.innerHTML = `
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} class="mr-2 h-3.5 w-3.5 rounded-sm border-gray-300 text-blue-600 focus:ring-blue-500 pointer-events-none">
+                    <span class="text-sm">${filter}</span>
+                `;
+                tagDropdownList.appendChild(li);
+            };
+
+            const createSocialPostElement = (post, isDetailView = false) => {
+                const postEl = document.createElement('div');
+                const xIcon = `<svg class="w-6 h-6 text-gray-800" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>`;
+                const linkedinIcon = `<svg class="w-6 h-6 text-blue-800" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path></svg>`;
+                
+                let content = post.content_html;
+                if (!isDetailView && content.length > 200) {
+                    content = content.substring(0, 200) + '... <span class="text-blue-600 font-medium">Read more</span>';
+                }
+
+                const innerHTML = `
+                    <div class="flex items-start space-x-4">
+                        ${post.platform === 'X' ? xIcon : linkedinIcon}
+                        <div class="flex-1">
+                            <div class="flex items-baseline space-x-2">
+                                <p class="font-bold">${post.display_name || ''}</p>
+                                <p class="text-sm text-gray-500">${post.handle || ''}</p>
+                                <p class="text-sm text-gray-400">· ${new Date(post.date).toLocaleDateString()}</p>
+                            </div>
+                            <div class="mt-2 text-gray-700 whitespace-pre-wrap rendered-markdown">${content}</div>
+                        </div>
+                    </div>
+                `;
+
+                if (isDetailView) {
+                    postEl.innerHTML = innerHTML;
+                } else {
+                    postEl.className = 'social-post bg-white p-4 rounded-lg border border-gray-200';
+                    postEl.dataset.id = post.id;
+                    postEl.innerHTML = `<a href="#" class="social-post-link">${innerHTML}</a>`;
+                }
+
+                return postEl;
+            };
+            
+            const renderPagination = (totalPages) => {
+                paginationControls.innerHTML = '';
+                if (totalPages <= 1) return;
+                const prevButton = document.createElement('button');
+                prevButton.textContent = '← Previous';
+                prevButton.id = 'prev-page';
+                prevButton.className = 'pagination-btn px-3 py-1 border border-gray-300 rounded-md hover:bg-gray-100';
+                prevButton.disabled = currentPage === 1;
+                const nextButton = document.createElement('button');
+                nextButton.textContent = 'Next →';
+                nextButton.id = 'next-page';
+                nextButton.className = 'pagination-btn px-3 py-1 border border-gray-300 rounded-md hover:bg-gray-100';
+                nextButton.disabled = currentPage === totalPages;
+                const pageInfo = document.createElement('span');
+                pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+                paginationControls.appendChild(prevButton);
+                paginationControls.appendChild(pageInfo);
+                paginationControls.appendChild(nextButton);
+            };
+
+            const updateActiveFiltersDisplay = () => {
+                activeFiltersDisplay.innerHTML = '';
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    const searchPill = document.createElement('div');
+                    searchPill.className = 'flex items-center bg-gray-200 text-gray-800 text-sm font-medium px-3 py-1 rounded-full';
+                    searchPill.innerHTML = `<span>Search: "${searchTerm}"</span>`;
+                    activeFiltersDisplay.appendChild(searchPill);
+                }
+                activeFilters.forEach(filter => {
+                    const filterPill = document.createElement('div');
+                    filterPill.className = 'flex items-center bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full';
+                    filterPill.innerHTML = `<span>${filter}</span>`;
+                    activeFiltersDisplay.appendChild(filterPill);
+                });
+                if (activeFilters.size > 0) {
+                    const clearBtn = document.createElement('button');
+                    clearBtn.id = 'clear-tags-btn-pills';
+                    clearBtn.className = 'text-sm text-blue-600 hover:underline';
+                    clearBtn.textContent = 'Clear All';
+                    activeFiltersDisplay.appendChild(clearBtn);
+                }
+            };
+            
+            const populateAndOrderFilters = (sourceArray) => {
+                tagDropdownList.innerHTML = '';
+                if (activeFilters.size > 0) {
+                    const clearDiv = document.createElement('div');
+                    clearDiv.id = 'clear-tags-btn-dropdown';
+                    clearDiv.className = 'px-3 py-1.5 cursor-pointer text-blue-600 hover:bg-gray-100 text-sm border-b border-gray-200';
+                    clearDiv.textContent = 'Clear Selection';
+                    tagDropdownList.appendChild(clearDiv);
+                }
+                const unselectedFilters = sourceArray.filter(item => !activeFilters.has(item));
+                const selectedFilters = Array.from(activeFilters);
+                selectedFilters.forEach(filter => createFilterOption(filter, true));
+                unselectedFilters.forEach(filter => createFilterOption(filter, false));
+                const btnText = tagDropdownBtn.querySelector('span');
+                let placeholder = 'All';
+                if (viewMode === 'social') placeholder = 'All Platforms';
+                if (viewMode === 'home' || viewMode === 'highlights' || viewMode === 'recent') placeholder = 'All Tags';
+                if (viewMode === 'thoughts' || viewMode === 'updates') placeholder = 'All Tags';
+                
+                if (activeFilters.size === 0) {
+                    btnText.textContent = placeholder;
+                } else if (activeFilters.size === 1) {
+                    btnText.textContent = `${Array.from(activeFilters)[0]}`;
+                } else {
+                    btnText.textContent = `${activeFilters.size} selected`;
+                }
+            };
+            
+            const initialTagPopulation = () => {
+                const blogTagSet = new Set();
+                allPostData.forEach(article => {
+                    if (article.tags) {
+                        article.tags.split(',').forEach(tag => blogTagSet.add(tag.trim()));
+                    }
+                });
+                allBlogTags = Array.from(blogTagSet).sort();
+                
+                const thoughtTagSet = new Set();
+                allThoughtData.forEach(thought => {
+                    if (thought.tags) {
+                        thought.tags.split(',').forEach(tag => thoughtTagSet.add(tag.trim()));
+                    }
+                });
+                allThoughtTags = Array.from(thoughtTagSet).sort();
+                
+                const updateTagSet = new Set();
+                allUpdateData.forEach(update => {
+                    if (update.tags) {
+                        update.tags.split(',').forEach(tag => updateTagSet.add(tag.trim()));
+                    }
+                });
+                allUpdateTags = Array.from(updateTagSet).sort();
+            };
+
+            const getVisibleArticles = () => {
+                const sortValue = sortSelect.value;
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                allPostsHeading.textContent = `All Posts ${sortValue === 'recent-to-old' ? '(Recent First)' : '(Oldest First)'}`;
+                const sortedArticles = [...allPostData].sort((a, b) => {
+                    const dateA = new Date(a.date);
+                    const dateB = new Date(b.date);
+                    return sortValue === 'recent-to-old' ? dateB - dateA : dateA - dateB;
+                });
+                const visibleArticles = sortedArticles.filter(article => {
+                    const title = article.title.toLowerCase();
+                    const brief = article.brief.toLowerCase();
+                    const content = (article.content_md || "").toLowerCase(); // Search full content
+                    const tags = article.tags ? article.tags.split(',').map(t => t.trim()) : [];
+                    const matchesSearch = !searchTerm || title.includes(searchTerm) || brief.includes(searchTerm) || content.includes(searchTerm);
+                    const matchesTags = activeFilters.size === 0 || Array.from(activeFilters).some(activeTag => tags.includes(activeTag));
+                    return matchesSearch && matchesTags;
+                });
+                return {
+                    visiblePinned: visibleArticles.filter(a => a.pinned),
+                    visibleRegular: visibleArticles.filter(a => !a.pinned)
+                };
+            };
+
+            const renderHighlightsPosts = (articles) => {
+                highlightsPostsContainer.innerHTML = '';
+                articles.forEach(article => highlightsPostsContainer.appendChild(createArticleElement(article)));
+            };
+
+            const renderRegularPosts = (articles) => {
+                postsContainer.innerHTML = '';
+                const totalPages = Math.ceil(articles.length / postsPerPage);
+                const paginatedArticles = articles.slice((currentPage - 1) * postsPerPage, currentPage * postsPerPage);
+                paginatedArticles.forEach(article => postsContainer.appendChild(createArticleElement(article)));
+                renderPagination(totalPages);
+            };
+
+            const renderSocialFeed = () => {
+                socialFeedContainer.innerHTML = '';
+                socialHighlightsContainer.innerHTML = '';
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const sortValue = sortSelect.value;
+
+                let visiblePosts = allSocialData.filter(post => {
+                    const matchesSearch = !searchTerm || post.content_md.toLowerCase().includes(searchTerm);
+                    const matchesPlatform = activeFilters.size === 0 || activeFilters.has(post.platform);
+                    return matchesSearch && matchesPlatform;
+                });
+
+                if (sortValue === 'old-to-recent') {
+                    visiblePosts.reverse();
+                }
+
+                visiblePosts.forEach(post => {
+                    const postEl = createSocialPostElement(post, false);
+                    if (post.pinned) {
+                        socialHighlightsContainer.appendChild(postEl);
+                    } else {
+                        socialFeedContainer.appendChild(postEl);
+                    }
+                });
+            };
+            
+            const renderThoughts = () => {
+                thoughtsContainer.innerHTML = '';
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const sortValue = sortSelect.value;
+
+                let visibleThoughts = allThoughtData.filter(thought => {
+                    const content = (thought.content_md || "").toLowerCase();
+                    const tags = thought.tags ? thought.tags.split(',').map(t => t.trim()) : [];
+                    const matchesSearch = !searchTerm || content.includes(searchTerm);
+                    const matchesTags = activeFilters.size === 0 || Array.from(activeFilters).some(activeTag => tags.includes(activeTag));
+                    return matchesSearch && matchesTags;
+                });
+                
+                const sortedThoughts = visibleThoughts.sort((a, b) => {
+                    const dateA = new Date(a.date);
+                    const dateB = new Date(b.date);
+                    return sortValue === 'recent-to-old' ? dateB - dateA : dateA - dateB;
+                });
+
+                sortedThoughts.forEach(thought => thoughtsContainer.appendChild(createThoughtElement(thought)));
+            };
+            
+            const renderUpdates = () => {
+                updatesContainer.innerHTML = '';
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const sortValue = sortSelect.value;
+
+                let visibleUpdates = allUpdateData.filter(update => {
+                    const content = (update.content_md || "").toLowerCase();
+                    const tags = update.tags ? update.tags.split(',').map(t => t.trim()) : [];
+                    const matchesSearch = !searchTerm || content.includes(searchTerm);
+                    const matchesTags = activeFilters.size === 0 || Array.from(activeFilters).some(activeTag => tags.includes(activeTag));
+                    return matchesSearch && matchesTags;
+                });
+                
+                const sortedUpdates = visibleUpdates.sort((a, b) => {
+                    const dateA = new Date(a.date);
+                    const dateB = new Date(b.date);
+                    return sortValue === 'recent-to-old' ? dateB - dateA : dateA - dateB;
+                });
+
+                sortedUpdates.forEach(update => updatesContainer.appendChild(createThoughtElement(update))); // Re-using the thought element creator
+            };
+            
+            const renderAboutPage = () => {
+                if (aboutData && aboutData.content_html) {
+                    aboutPageContent.innerHTML = aboutData.content_html;
+                }
+            };
+
+            const updatePageLayout = () => {
+                const isDetailPage = viewMode === 'postDetail' || viewMode === 'socialDetail' || viewMode === 'thoughtDetail';
+                blogIndexView.classList.toggle('hidden', isDetailPage);
+                postDetailPage.classList.toggle('hidden', viewMode !== 'postDetail');
+                socialDetailPage.classList.toggle('hidden', viewMode !== 'socialDetail');
+                thoughtDetailPage.classList.toggle('hidden', viewMode !== 'thoughtDetail');
+                
+                if (!isDetailPage) {
+                    const isBlogView = ['home', 'highlights', 'recent'].includes(viewMode);
+                    mainContent.classList.toggle('hidden', !isBlogView);
+                    socialMediaPage.classList.toggle('hidden', viewMode !== 'social');
+                    thoughtsPage.classList.toggle('hidden', viewMode !== 'thoughts');
+                    updatesPage.classList.toggle('hidden', viewMode !== 'updates');
+                    aboutPage.classList.toggle('hidden', viewMode !== 'about');
+                    
+                    controlsContainer.classList.toggle('hidden', viewMode === 'about');
+                    activeFiltersDisplay.classList.toggle('hidden', viewMode === 'about');
+
+                    if (isBlogView) {
+                        const { visiblePinned, visibleRegular } = getVisibleArticles();
+                        let displayableHighlights = viewMode === 'home' ? visiblePinned.slice(0, 4) : visiblePinned;
+                        highlightsSection.classList.toggle('hidden', viewMode === 'recent' || displayableHighlights.length === 0);
+                        recentSection.classList.toggle('hidden', viewMode === 'highlights');
+                        viewAllHighlightsBtn.classList.toggle('hidden', viewMode !== 'home' || visiblePinned.length <= 4);
+                        viewAllRecentBtn.classList.toggle('hidden', viewMode !== 'home' || visibleRegular.length === 0);
+                    }
+                }
+            };
+            
+            const setupControlsForView = () => {
+                activeFilters.clear();
+                let sourceArray = [];
+                if (viewMode === 'social') {
+                    filterLabel.textContent = "Platform";
+                    sourceArray = allSocialPlatforms;
+                } else if (viewMode === 'thoughts') {
+                    filterLabel.textContent = "Tag";
+                    sourceArray = allThoughtTags;
+                } else if (viewMode === 'updates') {
+                    filterLabel.textContent = "Tag";
+                    sourceArray = allUpdateTags;
+                } else {
+                    filterLabel.textContent = "Tag";
+                    sourceArray = allBlogTags;
+                }
+                populateAndOrderFilters(sourceArray);
+            };
+
+            const render = () => {
+                if (viewMode === 'social') {
+                    renderSocialFeed();
+                } else if (viewMode === 'thoughts') {
+                    renderThoughts();
+                } else if (viewMode === 'updates') {
+                    renderUpdates();
+                } else if (viewMode === 'about') {
+                    renderAboutPage();
+                } else if (['home', 'highlights', 'recent'].includes(viewMode)) {
+                    let { visiblePinned, visibleRegular } = getVisibleArticles();
+                    let displayableHighlights = (viewMode === 'home') ? visiblePinned.slice(0, 4) : visiblePinned;
+                    renderHighlightsPosts(displayableHighlights);
+                    renderRegularPosts(visibleRegular);
+                }
+                updateActiveFiltersDisplay();
+                updatePageLayout();
+            };
+
+            const setViewMode = (mode) => {
+                viewMode = mode;
+                currentPage = 1; 
+                setupControlsForView();
+                render();
+            };
+
+            const clearAllFilters = () => {
+                activeFilters.clear();
+                currentPage = 1;
+                let sourceArray;
+                if (viewMode === 'social') sourceArray = allSocialPlatforms;
+                else if (viewMode === 'thoughts') sourceArray = allThoughtTags;
+                else if (viewMode === 'updates') sourceArray = allUpdateTags;
+                else sourceArray = allBlogTags;
+                populateAndOrderFilters(sourceArray);
+                render();
+            };
+
+            const showSearch = (show) => {
+                if (show) {
+                    filterSortControls.style.maxWidth = '0';
+                    filterSortControls.style.opacity = '0';
+                    filterSortControls.style.transform = 'scaleX(0)';
+                    controlsSpacer.style.display = 'none';
+                    searchContainer.style.maxWidth = '12rem';
+                    searchContainer.style.opacity = '1';
+                    searchContainer.style.transform = 'scaleX(1)';
+                    searchIconBtn.style.display = 'none';
+                    searchInput.focus();
+                } else {
+                    searchInput.value = '';
+                    filterSortControls.style.maxWidth = '';
+                    filterSortControls.style.opacity = '1';
+                    filterSortControls.style.transform = 'scaleX(1)';
+                    controlsSpacer.style.display = 'block';
+                    searchContainer.style.maxWidth = '0';
+                    searchContainer.style.opacity = '0';
+                    searchContainer.style.transform = 'scaleX(0)';
+                    searchIconBtn.style.display = 'block';
+                    currentPage = 1;
+                    render();
+                }
+            };
+
+            const resetPageAndRender = () => {
+                currentPage = 1;
+                render();
+            };
+
+            // --- 6. Event Listeners ---
+            mainTitle.addEventListener('click', () => setViewMode('home'));
+            homeLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('home'); });
+            socialLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('social'); });
+            thoughtsLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('thoughts'); });
+            updatesLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('updates'); });
+            aboutLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('about'); });
+            viewAllHighlightsBtn.addEventListener('click', (e) => { e.preventDefault(); setViewMode('highlights'); });
+            viewAllRecentBtn.addEventListener('click', (e) => { e.preventDefault(); setViewMode('recent'); });
+            backToPostsLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('home'); });
+            backToSocialLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('social'); });
+            backToThoughtsLink.addEventListener('click', (e) => { e.preventDefault(); setViewMode('thoughts'); });
+
+            searchInput.addEventListener('input', resetPageAndRender);
+            sortSelect.addEventListener('change', resetPageAndRender);
+            searchIconBtn.addEventListener('click', () => showSearch(true));
+            clearSearchBtn.addEventListener('click', () => showSearch(false));
+
+            tagDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                tagDropdownList.classList.toggle('hidden');
+            });
+
+            tagDropdownList.addEventListener('click', (e) => {
+                const targetFilterDiv = e.target.closest('[data-filter]');
+                if (e.target.id === 'clear-tags-btn-dropdown') {
+                    clearAllFilters();
+                    return;
+                }
+                if (targetFilterDiv) {
+                    const filter = targetFilterDiv.dataset.filter;
+                    if (activeFilters.has(filter)) {
+                        activeFilters.delete(filter);
+                    } else {
+                        activeFilters.add(filter);
+                    }
+                    let sourceArray;
+                    if (viewMode === 'social') sourceArray = allSocialPlatforms;
+                    else if (viewMode === 'thoughts') sourceArray = allThoughtTags;
+                    else if (viewMode === 'updates') sourceArray = allUpdateTags;
+                    else sourceArray = allBlogTags;
+                    populateAndOrderFilters(sourceArray);
+                    resetPageAndRender();
+                }
+            });
+            
+            activeFiltersDisplay.addEventListener('click', (e) => {
+                if(e.target.id === 'clear-tags-btn-pills') {
+                    clearAllFilters();
+                }
+            });
+            
+            paginationControls.addEventListener('click', (e) => {
+                const { visibleRegular } = getVisibleArticles();
+                const totalPages = Math.ceil(visibleRegular.length / postsPerPage);
+                if (e.target.id === 'prev-page') {
+                    if (currentPage > 1) { currentPage--; render(); }
+                } else if (e.target.id === 'next-page') {
+                    if (currentPage < totalPages) { currentPage++; render(); }
+                }
+            });
+
+            blogIndexView.addEventListener('click', (e) => {
+                const postLink = e.target.closest('.post-link');
+                const socialLink = e.target.closest('.social-post-link');
+                const thoughtLink = e.target.closest('.thought-link');
+
+                if (postLink) {
+                    e.preventDefault();
+                    const articleEl = postLink.closest('article.post');
+                    const articleId = parseInt(articleEl.dataset.id, 10);
+                    const articleData = allPostData.find(a => a.id === articleId);
+                    
+                    if (articleData) {
+                        postDetailTitle.textContent = articleData.title;
+                        const date = new Date(articleData.date);
+                        const timeZoneOffset = date.getTimezoneOffset() * 60000;
+                        const adjustedDate = new Date(date.getTime() + timeZoneOffset);
+                        postDetailDate.textContent = adjustedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                        postDetailContent.innerHTML = articleData.content_html;
+                        setViewMode('postDetail');
+                        window.scrollTo(0, 0);
+                    }
+
+                } else if (socialLink) {
+                    e.preventDefault();
+                    const socialPostEl = socialLink.closest('.social-post');
+                    const postId = parseInt(socialPostEl.dataset.id, 10);
+                    const postData = allSocialData.find(p => p.id === postId);
+                    if (postData) {
+                        socialDetailContent.innerHTML = ''; // Clear previous content
+                        socialDetailContent.appendChild(createSocialPostElement(postData, true));
+                        setViewMode('socialDetail');
+                        window.scrollTo(0, 0);
+                    }
+                } else if (thoughtLink) {
+                    e.preventDefault();
+                    const thoughtEl = thoughtLink.closest('.thought-card');
+                    const thoughtId = parseInt(thoughtEl.dataset.id, 10);
+                    const thoughtData = allThoughtData.find(t => t.id === thoughtId);
+                    if(thoughtData) {
+                        thoughtDetailContent.innerHTML = '';
+                        thoughtDetailContent.appendChild(createThoughtElement(thoughtData, true));
+                        setViewMode('thoughtDetail');
+                        window.scrollTo(0, 0);
+                    }
+                }
+            });
+
+            window.addEventListener('click', () => {
+                if (!tagDropdownList.classList.contains('hidden')) {
+                    tagDropdownList.classList.add('hidden');
+                }
+            });
+
+            // --- 7. Initial Call ---
+            async function initializeApp() {
+                try {
+                    const response = await fetch('/api/content');
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    allPostData = data.posts;
+                    allThoughtData = data.thoughts;
+                    allSocialData = data.social;
+                    allUpdateData = data.updates;
+                    aboutData = data.about;
+                    
+                    initialTagPopulation();
+                    setupControlsForView();
+                    render();
+                } catch (error) {
+                    console.error("Could not fetch initial content. Ensure the backend server is running.", error);
+                    document.body.innerHTML = `<div class="text-center p-8 text-red-600"><strong>Error:</strong> Could not load content from the server. Please make sure the backend is running and refresh the page.</div>`;
+                }
+            }
+
+            initializeApp();
+        });
+    </script>
+
+</body>
+</html>
